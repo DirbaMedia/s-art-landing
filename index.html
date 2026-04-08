@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>S-ART — Kassel · 16. Juli 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red:    #E8553E;
+      --green:  #84D13B;
+      --pink:   #FF6B9D;
+      --yellow: #FFD600;
+      --black:  #080808;
+      --dark:   #101010;
+      --white:  #FFFFFF;
+      --grey:   #888;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 3rem;
+      background: rgba(8,8,8,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--red);
+    }
+    .nav-logo img {
+      height: 36px; display: block;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.6); text-decoration: none;
+      font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+      font-weight: 500; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--red); color: var(--white);
+      padding: .6rem 1.6rem; text-decoration: none;
+      font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      transition: opacity .2s;
+    }
+    .nav-cta:hover { opacity: .85; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 7rem 2rem 4rem;
+      position: relative; overflow: hidden;
+      background: var(--black);
+    }
+
+    /* Noise texture overlay */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: .4;
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; width: 100%; max-width: 1100px; margin: 0 auto; }
+
+    /* Top tag */
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: rgba(232,85,62,.15); border: 1px solid rgba(232,85,62,.4);
+      padding: .4rem 1.2rem; margin-bottom: 2rem;
+      font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600;
+      color: var(--red);
+    }
+    .hero-tag-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--red); animation: blink 1.4s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+    /* Title block */
+    .hero-title-block { margin-bottom: 2.5rem; }
+    .hero-eyebrow {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      letter-spacing: .35em; text-transform: uppercase;
+      color: rgba(255,255,255,.35); margin-bottom: .4rem;
+      display: block;
+    }
+    .hero-h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(4rem, 10vw, 9rem);
+      line-height: .95; text-transform: uppercase;
+      letter-spacing: -.01em;
+    }
+    .hero-h1 .red   { color: var(--red); }
+    .hero-h1 .green { color: var(--green); }
+    .hero-h1 .white { color: var(--white); }
+    .hero-h1 .outline {
+      -webkit-text-stroke: 2px var(--white);
+      color: transparent;
+    }
+
+    /* ── CENTRAL ARTWORK ── */
+    .artwork-center {
+      width: 100%; margin: 2rem 0;
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: 1rem;
+      align-items: center;
+    }
+    .artwork-main {
+      grid-column: 2;
+      position: relative;
+    }
+    .artwork-main-img {
+      width: 100%; aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+      filter: brightness(1.05) contrast(1.1) saturate(1.2);
+    }
+    /* Red corner accents */
+    .artwork-main::before, .artwork-main::after {
+      content: ''; position: absolute;
+      width: 28px; height: 28px;
+    }
+    .artwork-main::before {
+      top: -4px; left: -4px;
+      border-top: 3px solid var(--red); border-left: 3px solid var(--red);
+    }
+    .artwork-main::after {
+      bottom: -4px; right: -4px;
+      border-bottom: 3px solid var(--red); border-right: 3px solid var(--red);
+    }
+    .artwork-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(8,8,8,.95), transparent);
+      padding: 2rem 1.2rem .8rem;
+      font-family: 'Anton', sans-serif;
+      font-size: .8rem; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+    }
+    .artwork-label span { color: var(--red); }
+
+    .artwork-side {
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .artwork-side-img {
+      width: 100%; aspect-ratio: 1;
+      object-fit: cover;
+      filter: brightness(.85) saturate(1.1);
+      transition: filter .3s;
+    }
+    .artwork-side-img:hover { filter: brightness(1) saturate(1.3); }
+
+    /* ── COUNTDOWN ── */
+    .countdown-block {
+      margin: 2rem 0;
+      display: flex; align-items: center; gap: 0;
+    }
+    .cd-label-left {
+      font-family: 'Anton', sans-serif;
+      font-size: 1rem; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(255,255,255,.3); margin-right: 2rem;
+      white-space: nowrap;
+    }
+    .cd-units {
+      display: flex; gap: 0;
+    }
+    .cd-unit {
+      text-align: center;
+      padding: 1rem 1.4rem;
+      border: 1px solid rgba(255,255,255,.08);
+      border-right: none; min-width: 80px;
+      background: rgba(255,255,255,.03);
+    }
+    .cd-unit:last-child { border-right: 1px solid rgba(255,255,255,.08); }
+    .cd-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 2.6rem; line-height: 1; display: block;
+      color: var(--white);
+    }
+    .cd-unit:nth-child(1) .cd-num { color: var(--red); }
+    .cd-unit:nth-child(2) .cd-num { color: var(--green); }
+    .cd-unit:nth-child(3) .cd-num { color: var(--pink); }
+    .cd-unit:nth-child(4) .cd-num { color: var(--yellow); }
+    .cd-lbl {
+      font-size: .6rem; letter-spacing: .15em; text-transform: uppercase;
+      color: rgba(255,255,255,.3); margin-top: .3rem; display: block;
+    }
+
+    /* ── SCARCITY + CTA ── */
+    .hero-bottom {
+      display: flex; align-items: center; gap: 3rem;
+      margin-top: 2.5rem; flex-wrap: wrap;
+    }
+    .scarcity {
+      flex: 1; min-width: 240px;
+    }
+    .scarcity-top {
+      display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem;
+    }
+    .scarcity-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green); animation: blink 1.4s ease-in-out infinite;
+    }
+    .scarcity-text { font-size: .75rem; color: rgba(255,255,255,.5); }
+    .scarcity-text strong { color: var(--white); font-size: 1rem; }
+    .scarcity-bar {
+      height: 3px; background: rgba(255,255,255,.1);
+      width: 100%; position: relative;
+    }
+    .scarcity-fill {
+      height: 100%; width: 68%;
+      background: linear-gradient(90deg, var(--red), var(--pink));
+    }
+    .scarcity-sub {
+      font-size: .65rem; color: rgba(255,255,255,.3);
+      margin-top: .5rem; letter-spacing: .05em;
+    }
+
+    .cta-stack { display: flex; flex-direction: column; gap: .6rem; }
+    .btn-main {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.1rem; letter-spacing: .12em; text-transform: uppercase;
+      background: var(--red); color: var(--white);
+      border: none; cursor: pointer;
+      padding: 1.1rem 3rem;
+      text-decoration: none; display: inline-block;
+      transition: background .2s, transform .15s;
+    }
+    .btn-main:hover { background: #d4442d; transform: translateY(-2px); }
+    .btn-sub {
+      font-size: .65rem; color: rgba(255,255,255,.3);
+      letter-spacing: .08em; text-align: center;
+    }
+
+    /* ── RED TICKER ── */
+    .ticker {
+      background: var(--red); overflow: hidden;
+      padding: .7rem 0; white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 25s linear infinite;
+      font-family: 'Anton', sans-serif;
+      font-size: .85rem; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .ticker-inner span { margin: 0 2rem; }
+    .ticker-sep { color: rgba(255,255,255,.4); }
+    @keyframes ticker { from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+
+    /* ── ARTIST SECTION ── */
+    .artist-section {
+      padding: 7rem 3rem;
+      background: var(--dark);
+    }
+    .artist-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    }
+    .artist-tag {
+      font-size: .7rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--red); display: block; margin-bottom: 1.2rem; font-weight: 600;
+    }
+    .artist-h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      text-transform: uppercase; line-height: 1.0; margin-bottom: 1.5rem;
+    }
+    .artist-h2 .colored {
+      background: linear-gradient(90deg, var(--red), var(--pink), var(--green));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .artist-text {
+      font-size: .9rem; color: rgba(255,255,255,.55);
+      line-height: 1.9; font-weight: 300; margin-bottom: 1.5rem;
+    }
+    .artist-text strong { color: var(--white); font-weight: 600; }
+    .artist-tags {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+    }
+    .artist-tag-pill {
+      background: rgba(232,85,62,.12); border: 1px solid rgba(232,85,62,.3);
+      color: var(--red); font-size: .7rem; letter-spacing: .1em;
+      text-transform: uppercase; padding: .35rem .9rem; font-weight: 600;
+    }
+
+    .artist-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .stat {
+      padding: 2rem 1.5rem;
+      border-right: 1px solid rgba(255,255,255,.08);
+      text-align: center;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 3rem; line-height: 1; display: block;
+    }
+    .stat:nth-child(1) .stat-num { color: var(--red); }
+    .stat:nth-child(2) .stat-num { color: var(--green); }
+    .stat:nth-child(3) .stat-num { color: var(--pink); }
+    .stat-label {
+      font-size: .7rem; color: rgba(255,255,255,.4);
+      text-transform: uppercase; letter-spacing: .1em; margin-top: .4rem; display: block;
+    }
+
+    /* ── ARTWORK GRID ── */
+    .works-section {
+      padding: 6rem 3rem;
+      background: var(--black);
+    }
+    .works-inner { max-width: 1100px; margin: 0 auto; }
+    .works-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 2.5rem;
+    }
+    .works-tag { font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--red); display: block; margin-bottom: .6rem; font-weight: 600; }
+    .works-h2 { font-family: 'Anton', sans-serif; font-size: clamp(2rem, 4vw, 3rem); text-transform: uppercase; }
+    .works-link { font-size: .75rem; color: rgba(255,255,255,.4); text-decoration: none; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,.2); padding-bottom: .2rem; transition: color .2s; }
+    .works-link:hover { color: var(--white); }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .work-card { position: relative; overflow: hidden; cursor: pointer; }
+    .work-img {
+      width: 100%; aspect-ratio: 1;
+      object-fit: cover; display: block;
+      transition: transform .4s, filter .4s;
+      filter: saturate(1.1);
+    }
+    .work-card:hover .work-img { transform: scale(1.05); filter: saturate(1.4) brightness(1.1); }
+    .work-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,.9) 0%, transparent 60%);
+      opacity: 0; transition: opacity .3s;
+      display: flex; align-items: flex-end; padding: 1rem;
+    }
+    .work-card:hover .work-overlay { opacity: 1; }
+    .work-title { font-family: 'Anton', sans-serif; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
+
+    /* ── EXPERIENCE ── */
+    .exp-section {
+      padding: 6rem 3rem;
+      background: var(--dark);
+    }
+    .exp-inner { max-width: 1100px; margin: 0 auto; }
+    .exp-tag { font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--red); display: block; margin-bottom: .8rem; font-weight: 600; }
+    .exp-h2 { font-family: 'Anton', sans-serif; font-size: clamp(2rem, 4vw, 3rem); text-transform: uppercase; margin-bottom: 3rem; }
+    .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid rgba(255,255,255,.08); }
+    .exp-card {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid rgba(255,255,255,.08);
+      position: relative; overflow: hidden;
+      transition: background .3s;
+    }
+    .exp-card:last-child { border-right: none; }
+    .exp-card:hover { background: rgba(232,85,62,.05); }
+    .exp-num {
+      font-family: 'Anton', sans-serif; font-size: 5rem;
+      color: rgba(255,255,255,.04); position: absolute; top: .5rem; right: 1rem; line-height: 1;
+    }
+    .exp-card-tag { font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--red); display: block; margin-bottom: .8rem; font-weight: 600; }
+    .exp-card h3 { font-family: 'Anton', sans-serif; font-size: 1.4rem; text-transform: uppercase; margin-bottom: .8rem; line-height: 1.1; }
+    .exp-card p { font-size: .82rem; color: rgba(255,255,255,.45); line-height: 1.9; font-weight: 300; }
+
+    /* ── TIMELINE ── */
+    .timeline-section {
+      padding: 6rem 3rem;
+      background: var(--black);
+    }
+    .tl-inner { max-width: 800px; margin: 0 auto; }
+    .tl-tag { font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--red); display: block; margin-bottom: .8rem; font-weight: 600; }
+    .tl-h2 { font-family: 'Anton', sans-serif; font-size: clamp(2rem, 4vw, 3rem); text-transform: uppercase; margin-bottom: 3rem; }
+    .tl-list { list-style: none; }
+    .tl-item {
+      display: grid; grid-template-columns: 100px 1fr;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      gap: 2rem;
+    }
+    .tl-item:last-child { border-bottom: none; }
+    .tl-time { font-family: 'Anton', sans-serif; font-size: 1.1rem; color: var(--red); padding-top: .15rem; }
+    .tl-content h4 { font-family: 'Anton', sans-serif; font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .3rem; }
+    .tl-content p { font-size: .8rem; color: rgba(255,255,255,.4); line-height: 1.7; font-weight: 300; }
+
+    /* ── REGISTER ── */
+    .register-section {
+      padding: 7rem 2rem;
+      background: var(--dark);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .register-section::before {
+      content: 'S-ART';
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      font-family: 'Anton', sans-serif; font-size: 20vw;
+      color: rgba(232,85,62,.04); white-space: nowrap;
+      pointer-events: none; z-index: 0;
+    }
+    .reg-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+    .reg-tag { font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--red); display: block; margin-bottom: 1.2rem; font-weight: 600; }
+    .reg-h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      text-transform: uppercase; line-height: 1; margin-bottom: .8rem;
+    }
+    .reg-sub { font-size: .9rem; color: rgba(255,255,255,.4); margin-bottom: 3rem; line-height: 1.7; font-weight: 300; }
+
+    /* Live scarcity bar */
+    .reg-live {
+      display: flex; align-items: center; justify-content: center; gap: .8rem;
+      margin-bottom: 2rem; padding: .8rem 1.5rem;
+      border: 1px solid rgba(232,85,62,.25);
+      background: rgba(232,85,62,.06);
+    }
+    .reg-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); animation: blink 1s infinite; }
+    .reg-live-text { font-size: .75rem; color: rgba(255,255,255,.5); }
+    .reg-live-text strong { color: var(--white); font-size: 1rem; }
+
+    .reg-form { display: flex; gap: 0; }
+    .reg-input {
+      flex: 1;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.15);
+      border-right: none; color: var(--white);
+      font-family: 'Inter', sans-serif; font-size: .9rem;
+      padding: 1rem 1.5rem; outline: none;
+      transition: border-color .2s;
+    }
+    .reg-input:focus { border-color: var(--red); }
+    .reg-input::placeholder { color: rgba(255,255,255,.25); }
+    .reg-btn {
+      font-family: 'Anton', sans-serif; font-size: .9rem;
+      letter-spacing: .1em; text-transform: uppercase;
+      background: var(--red); color: var(--white); border: none;
+      padding: 1rem 2rem; cursor: pointer;
+      transition: background .2s; white-space: nowrap;
+    }
+    .reg-btn:hover { background: #d4442d; }
+    .reg-note { font-size: .65rem; color: rgba(255,255,255,.2); margin-top: .8rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #040404; border-top: 2px solid var(--red);
+      padding: 2rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer img { height: 28px; }
+    .footer-copy { font-size: .65rem; color: rgba(255,255,255,.2); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: .65rem; color: rgba(255,255,255,.3); text-decoration: none; text-transform: uppercase; letter-spacing: .08em; transition: color .2s; }
+    .footer-links a:hover { color: var(--white); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { display: none; }
+      .hero { padding: 5rem 1.2rem 3rem; }
+      .artwork-center { grid-template-columns: 1fr; }
+      .artwork-side { display: none; }
+      .artwork-main { grid-column: 1; }
+      .countdown-block { flex-direction: column; align-items: flex-start; }
+      .hero-bottom { flex-direction: column; gap: 2rem; }
+      .artist-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .works-grid { grid-template-columns: repeat(2, 1fr); }
+      .exp-grid { grid-template-columns: 1fr; }
+      .exp-card { border-right: none; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .reg-form { flex-direction: column; }
+      .reg-input { border-right: 1px solid rgba(255,255,255,.15); border-bottom: none; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="https://s-art.work" target="_blank">
+    <img src="https://s-art.work/data/Logos/logo-sml-red-(1).png" alt="S-ART"/>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#kuenstler">Der Künstler</a></li>
+    <li><a href="#werke">Die Werke</a></li>
+    <li><a href="#programm">Programm</a></li>
+  </ul>
+  <a class="nav-cta" href="#platz-sichern">Platz sichern</a>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-tag">
+      <span class="hero-tag-dot"></span>
+      Live-Event · Kassel · 16. Juli 2026
+    </div>
+
+    <div class="hero-title-block">
+      <span class="hero-eyebrow">Sharyar Azhdari präsentiert</span>
+      <div class="hero-h1">
+        <div class="red">S-ART</div>
+        <div class="outline">INFIN</div><div class="green">ITY</div>
+      </div>
+    </div>
+
+    <!-- CENTRAL ARTWORK -->
+    <div class="artwork-center">
+      <div class="artwork-side">
+        <img class="artwork-side-img" src="https://s-art.work/assets/components/phpthumbof/cache/statement-duck.949db64edd2f6f65bfce7eabace73beb.webp" alt="S-ART DUCK"/>
+        <img class="artwork-side-img" src="https://s-art.work/assets/components/phpthumbof/cache/ibiza-island-story.cf84aaa3ce50692336d451363127f3c9.webp" alt="IBIZA ISLAND STORY"/>
+      </div>
+      <div class="artwork-main">
+        <img class="artwork-main-img"
+             src="https://s-art.work/assets/components/phpthumbof/cache/statement-baer.4fe21e3bb27ade8431abe55b85f92b02.webp"
+             alt="S-ART BEAR — Icon Series"/>
+        <div class="artwork-label">Icon Series — <span>S-ART BEAR</span> · Unikat</div>
+      </div>
+      <div class="artwork-side">
+        <img class="artwork-side-img" src="https://s-art.work/assets/components/phpthumbof/cache/statement-hund.cd4bbbbfc61cb06be5604463513cd12d.webp" alt="PINK DOG"/>
+        <img class="artwork-side-img" src="https://s-art.work/assets/components/phpthumbof/cache/krypto.b0a8041d019ed4317ab50805de7792b4.webp" alt="KRYPTO"/>
+      </div>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown-block">
+      <span class="cd-label-left">Eröffnung in</span>
+      <div class="cd-units">
+        <div class="cd-unit"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl">Tage</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-h">--</span><span class="cd-lbl">Std.</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-m">--</span><span class="cd-lbl">Min.</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-s">--</span><span class="cd-lbl">Sek.</span></div>
+      </div>
+    </div>
+
+    <!-- SCARCITY + CTA -->
+    <div class="hero-bottom">
+      <div class="scarcity">
+        <div class="scarcity-top">
+          <span class="scarcity-dot"></span>
+          <span class="scarcity-text">Noch <strong id="spots-hero">47</strong> von 150 Plätzen frei</span>
+        </div>
+        <div class="scarcity-bar"><div class="scarcity-fill" id="fill-hero"></div></div>
+        <div class="scarcity-sub">Kein Cöffentlicher Verkauf — nur via Warteliste</div>
+      </div>
+      <div class="cta-stack">
+        <a href="#platz-sichern" class="btn-main">Hol dir deinen Platz →</a>
+        <span class="btn-sub">Kostenlos · Begrenzt auf 150 Personen · 16. Juli 2026</span>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>S-ART INFINITY</span><span class="ticker-sep">·</span>
+    <span>16. JULI 2026</span><span class="ticker-sep">·</span>
+    <span>GUTSHOF KASSEL</span><span class="ticker-sep">·</span>
+    <span>SHARYAR AZHDARI</span><span class="ticker-sep">·</span>
+    <span>POP ART · STREET ART · KULTUR</span><span class="ticker-sep">·</span>
+    <span>EXKLUSIV · NUR 150 PLÄTZE</span><span class="ticker-sep">·</span>
+    <span>UNIKATE · MISCHTECHNIK · KUNSTHARZ</span><span class="ticker-sep">·</span>
+    <span>S-ART INFINITY</span><span class="ticker-sep">·</span>
+    <span>16. JULI 2026</span><span class="ticker-sep">·</span>
+    <span>GUTSHOF KASSEL</span><span class="ticker-sep">·</span>
+    <span>SHARYAR AZHDARI</span><span class="ticker-sep">·</span>
+    <span>POP ART · STREET ART · KULTUR</span><span class="ticker-sep">·</span>
+    <span>EXKLUSIV · NUR 150 PLÄTZE</span><span class="ticker-sep">·</span>
+    <span>UNIKATE · MISCHTECHNIK · KUNSTHARZ</span><span class="ticker-sep">·</span>
+  </div>
+</div>
+
+<!-- ── ARTIST ── -->
+<section class="&'F�7B�6V7F���"�C�&�VV�7F�W"#��F�b6�73�&'F�7B֖��W"#��F�c��7�6�73�&'F�7B�Fr#�FW"�;��7F�W#��7��ƃ"6�73�&'F�7Bփ"#��7�6�73�&6���&VB#�4�%�#�'#���D$���7���'#��5B2�%@����#��6�73�&'F�7B�FW�B#�VfvWv6�6V��v�66�V��&�V�BFWWG66���B�7GVF�W'FW"&6��FV�B����'BԼ;��7F�W"֗B�7G&��s��FW&�F����W",:G6V�f���&��&�2GV&���7G&��s�V�B&�BVbFW"'B&6V�֖֒�����6�73�&'F�7B�FW�B#�6V��RvW&�RV�G7FV�V���VgvV�F�vW"�7G&��s�֗66�FV6�斳��7G&��s�W26�V&G'V6���7FV�6���w&ff�F��F�v�F�V�G'V6�V�BW�&W76�fW"7'����W&V�(	@�fW&VFV�B֗B��6�v�:F�V�FV��V�7F�'����7�&�W'Bf��v&����&�7��&�6�FW"V�B����6������F�b6�73�&'F�7B�Fw2#��7�6�73�&'F�7B�Fr����#���'C��7���7�6�73�&'F�7B�Fr����#�7G&VWB'C��7���7�6�73�&'F�7B�Fr����#�֗66�FV6�斳��7���7�6�73�&'F�7B�Fr����#�V斶FS��7���7�6�73�&'F�7B�Fr����#�'B&6V�֖֓��7���7�6�73�&'F�7B�Fr����#�v�&�B'BGV&���7����F�c���F�c��F�c��F�b6�73�&'F�7B�7FG2#��F�b6�73�'7FB#��7�6�73�'7FB��V�#�3��7���7�6�73�'7FB��&V�#�vW&�S��7����F�c��F�b6�73�'7FB#��7�6�73�'7FB��V�#�#��7���7�6�73�'7FB��&V�#�WfV�G3��7����F�c��F�b6�73�'7FB#��7�6�73�'7FB��V�#�3���7���7�6�73�'7FB��&V�#�7F�F�'FRvV�GvV�C��7����F�c���F�c���F�c���F�c���6V7F���ࠣ���)H)Ht�$�2)H)H����6V7F���6�73�'v�&�2�6V7F���"�C�'vW&�R#��F�b6�73�'v�&�2֖��W"#��F�b6�73�'v�&�2ֆVFW"#��F�c��7�6�73�'v�&�2�Fr#�v2F�6�W'v'FWC��7��ƃ"6�73�'v�&�2փ"#�D�RtU$�S���#���F�c���&Vc�&�GG3���2�'B�v�&��6���"F&vWC�%�&��"6�73�'v�&�2�Ɩ�#�6���6V�V�(i#�����F�c��F�b6�73�'v�&�2�w&�B#��F�b6�73�'v�&��6&B#�Ɩ�r6�73�'v�&�֖�r"7&3�&�GG3���2�'B�v�&��76WG2�6����V�G2��F�V�&�b�66�R�7FFV�V�B�&W"�FfS#S6&##vFS�C3&SSV#�Vc�&#"�vV'"�C�$$T""���F�b6�73�'v�&���fW&��#��7�6�73�'v�&��F�F�R#�2�%B&V#��7����F�c���F�c��F�b6�73�'v�&��6&B#�Ɩ�r6�73�'v�&�֖�r"7&3�&�GG3���2�'B�v�&��76WG2�6����V�G2��F�V�&�b�66�R�7FFV�V�B�GV6��C�F#cFVFC&cfccV&f6SvV&6Ss6&V"�vV'"�C�$ET4�"���F�b6�73�'v�&���fW&��#��7�6�73�'v�&��F�F�R#�2�%BGV6���7����F�c���F�c��F�b6�73�'v�&��6&B#�Ɩ�r6�73�'v�&�֖�r"7&3�&�GG3���2�'B�v�&��76WG2�6����V�G2��F�V�&�b�66�R��&��֗6��B�7F�'��6c�F66SSc�#33fCCS3c3#vc63��vV'"�C�$�$��"���F�b6�73�'v�&���fW&��#��7�6�73�'v�&��F�F�R#�&���6��B7F�'���7����F�c���F�c��F�b6�73�'v�&��6&B#�Ɩ�r6�73�'v�&�֖�r"7&3�&�GG3���2�'B�v�&��76WG2�6����V�G2��F�V�&�b�66�R��'�F��#�CC�VCC3v#S�VFSss�&#B�vV'"�C�$�%�D�"���F�b6�73�'v�&���fW&��#��7�6�73�'v�&��F�F�R#�'�F���7����F�c���F�c���F�c���F�c���6V7F���ࠣ���)H)HU�U$�T�4R)H)H����6V7F���6�73�&W��6V7F���#��F�b6�73�&W�֖��W"#��7�6�73�&W��Fr#�F2W&�V&�3��7��ƃ"6�73�&W�փ"#�5E$TUB�%B�5T�EU$R����#��F�b6�73�&W��w&�B#��F�b6�73�&W��6&B#��7�6�73�&W���V�#���7���7�6�73�&W��6&B�Fr#�F�R6��F��W#��7��ƃ3�W77FV��V�s�'#�Vb,:FFW&����3�����&��RW77FV��V�w66��F��W"�2,;Ɔ�RV�B�V�7GvW&��Vv�V�6���V�W'7FV������76V���V�W'7FV���;�&W&�WB;fffV�FƖ6��V|:F�vƖ6�������F�c��F�b6�73�&W��6&B#��7�6�73�&W���V�#�#��7���7�6�73�&W��6&B�Fr#�F�RvW&�S��7��ƃ3�V斶FR��'#��FvV�6�B����3���֗66�FV6�斲W26�V&G'V6��7FV�6���w&ff�F�V�BW�&W76�fW"7'����W&V��fW&VFV�B֗B��6�v�:F�V�FV��V�7F�'���VFW2vW&�V���Ɩr������F�c��F�b6�73�&W��6&B#��7�6�73�&W���V�#�3��7���7�6�73�&W��6&B�Fr#�FW"&V�C��7��ƃ3�GR�W77C�'#�W2W&�V&V�����3��䆗7F�&�66�W"wWG6��bG&�fgBW&&�R��'B�V��&V�B�FW"���V��V��F��r7FV�B��W"l;�"F�V�V�vV��F�RF&V�6��B������F�c���F�c���F�c���6V7F���ࠣ���)H)HD��TĔ�R)H)H����6V7F���6�73�'F��VƖ�R�6V7F���"�C�'&�w&��#��F�b6�73�'F�֖��W"#��7�6�73�'F��Fr#�&�Vc��7��ƃ"6�73�'F�փ"#�b��TĒ##c���#��V�6�73�'F��Ɨ7B#��ƒ6�73�'F�֗FV�#��7�6�73�'F��F��R#�����7���F�b6�73�'F��6��FV�B#�ƃC�V���72bV�f�s���C���L;�&V�;fff�V��&Vw,;�9�V�w6G&���W'7FR&VvVv�V�vV�֗BFV�vW&�V�������F�c���Ɠ��ƒ6�73�'F�֗FV�#��7�6�73�'F��F��R#���3��7���F�b6�73�'F��6��FV�B#�ƃC��ff���V��RW,;fff�V�s���C���6�'�"��F&�W,;fff�WBW'<;f�Ɩ6�6V��R��&��V�W77FV��V�w66��F��W"������F�c���Ɠ��ƒ6�73�'F�֗FV�#��7�6�73�'F��F��R#�����7���F�b6�73�'F��6��FV�B#�ƃC�;��7F�W&vW7,:F6����C���6�'�;�&W"6V��R�V�7B�F�R6��F��W"ԖFVRV�Bv2�2�:F6�7FW2����B������F�c���Ɠ��ƒ6�73�'F�֗FV�#��7�6�73�'F��F��R#���CS��7���F�b6�73�'F��6��FV�B#�ƃC�g&V�W"'V�Fv�rb�W6�����C���W&�V�FR��RvW&�R�ƗfV�W6����wWG6��bԖ��V��b������F�c���Ɠ��ƒ6�73�'F�֗FV�#��7�6�73�'F��F��R#�##���7���F�b6�73�'F��6��FV�B#�ƃC�W6���s���C����WG�FRvW7,:F6�R�f�F�2��6�B��wWG6��b������F�c���Ɠ���V����F�c���6V7F���ࠣ���)H)H$Tt�5DU")H)H����6V7F���6�73�'&Vv�7FW"�6V7F���"�C�'�G��6�6�W&�#��F�b6�73�'&Vr֖��W"#��7�6�73�'&Vr�Fr#�W���W6�b(	B�W"S�:GG�S��7��ƃ"6�73�'&Vrփ"#���D�#�'#�DT��T��'#��E�����#��6�73�'&Vr�7V"#��V��;fffV�FƖ6�W"fW&�Vb��W"vW"6�6��WG�BV��G,:FwB�����B&V����'#���7FV���2�&Vw&V�B�V�fW&vW76Ɩ6������F�b6�73�'&Vr�ƗfR#��7�6�73�'&Vr�ƗfR�F�B#���7���6�73�'&Vr�ƗfR�FW�B#�ƗfS���6��7G&��r�C�'7�G2�&Vr#�Cs��7G&��s�f��S�:GG�V�g&V������F�c��f�&�6�73�'&Vr�f�&�"��7V&֗C�&��F�U&Vr�WfV�B�#�Ɩ�WB6�73�'&Vr֖�WB"G�S�&V���"�6V���FW#�&FV��TV����FR"&WV�&VB�C�'&Vr�V���"���'WGF��6�73�'&Vr�'F�"G�S�'7V&֗B"�C�'&Vr�'F�#��G�&W6W'f�W&V���'WGF�����f�&���6�73�'&Vr���FR#�V��7�+r�W"V��R&W7L:GF�wV�r�W&���W'V�r+r�VFW'�V�Bv�FW''Vf&#�����F�c���6V7F���ࠣ���d��DU"����f��FW#�Ɩ�r7&3�&�GG3���2�'B�v�&��FF���v�2���v��6���&VB҃���r"�C�%2�%B"���7�6�73�&f��FW"�6��#�*�##bv�W&�R2�%B+r6�'�"��F&���7���F�b6�73�&f��FW"�Ɩ�2#���&Vc�&�GG3���2�'B�v�&�"F&vWC�%�&��#�2�'B�v�&������&Vc�"2#��&W77V������&Vc�"2#�FFV�66�WG������F�c���f��FW#ࠣ�67&�C���6�V�FF�v�F�b�Vǒ##b�� �6��7BUdT�B��WrFFR�s##b�r�eC���r���gV�7F���F�6�����6��7BF�fb�UdT�B��WrFFR�����b�F�fb������v6B�Br�v6Bւr�v6B��r�v6B�2u��f�$V6���B��F�7V�V�B�vWDV�V�V�D'��B��B��FW�D6��FV�B�sr���&WGW&㰢ТF�7V�V�B�vWDV�V�V�D'��B�v6B�Br��FW�D6��FV�B�7G&��r��F��f���"�F�fb�cFSR���E7F'B�"�sr���F�7V�V�B�vWDV�V�V�D'��B�v6Bւr��FW�D6��FV�B�7G&��r��F��f���"��F�fbS�cFSR��3fSR���E7F'B�"�sr���F�7V�V�B�vWDV�V�V�D'��B�v6B��r��FW�D6��FV�B�7G&��r��F��f���"��F�fbS3fSR��fSB���E7F'B�"�sr���F�7V�V�B�vWDV�V�V�D'��B�v6B�2r��FW�D6��FV�B�7G&��r��F��f���"��F�fbSfSB��S2���E7F'B�"�sr���ТF�6����6WD��FW'fF�6��������66&6�G�(	BG&�26��vǐ��WB7�G2�Cs��gV�7F���WFFU7�G2����F�7V�V�B�vWDV�V�V�D'��B�w7�G2ֆW&�r��FW�D6��FV�B�7�G3��F�7V�V�B�vWDV�V�V�D'��B�w7�G2�&Vrr��FW�D6��FV�B�7�G3��6��7B7B���S�7�G2��S���F�f��VB����F�7V�V�B�vWDV�V�V�D'��B�vf���ֆW&�r��7G��R�v�GF��7B�rRs��ТgV�7F���G&�7�B�����b�7�G2���&WGW&㰢7�G2�Ӱ�WFFU7�G2����6WEF��V�WB�G&�7�B���F��&�F�҂��"�R��c���ТWFFU7�G2����6WEF��V�WB�G&�7�B���F��&�F�҂��b�2��c������&Vv�7G&F���gV�7F�����F�U&Vr�R���R�&WfV�DFVfV�B����6��7B'F��F�7V�V�B�vWDV�V�V�D'��B�w&Vr�'F�r���'F��FW�D6��FV�B�~)�2&W6W'f�W'Bs��'F��7G��R�&6�w&�V�B�r3&�6s��F�7V�V�B�vWDV�V�V�D'��B�w&Vr�V���r��F�6&�VB�G'VS��F�7V�V�B�vWDV�V�V�D'��B�w&Vr�V���r���6V���FW"�t&W7L:GF�wV�r����BW"����s��'F��F�6&�VB�G'VS���b�7�G2���7�G2�ӲWFFU7�G2���ТР���6���F�67&����F�7V�V�B�VW'�6V�V7F�$�v��&Ve��"2%�r��f�$V6�����FDWfV�DƗ7FV�W"�v6Ɩ6�r�R����R�&WfV�DFVfV�B����6��7BB�F�7V�V�B�VW'�6V�V7F�"��vWDGG&�'WFR�v�&Vbr�����b�B�B�67&��Ė�F�f�Wr��&V�f��#�w6���F�r�&��6��w7F'Brғ��Ґ������67&�C���&�G�����F���
